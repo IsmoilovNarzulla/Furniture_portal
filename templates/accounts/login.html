@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Kirish{% endblock %}
+{% block content %}
+<div class="row justify-content-center"><div class="col-md-5"><div class="card card-body">
+  <h4 class="mb-3">Tizimga kirish</h4>
+  <form method="post">{% csrf_token %}{% include "partials/form.html" %}<input type="hidden" name="next" value="{{ next }}"><button class="btn btn-primary w-100">Kirish</button></form>
+  <div class="mt-3 small">Hisobingiz yo‘qmi? <a href="{% url 'accounts:register' %}">Ro‘yxatdan o‘ting</a></div>
+</div></div></div>
+{% endblock %}

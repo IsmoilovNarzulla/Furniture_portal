@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="p-5 mb-4 bg-white rounded-3 shadow-sm">
+  <h1 class="display-6 fw-bold">Ofis mebellari va jihozlari — onlayn buyurtma va yetkazib berish</h1>
+  <p class="lead mb-3">Katalogdan tanlang, yetkazib berish narxini oldindan biling, to‘lang va buyurtmangizni kuzating. Yuridik shaxslar uchun hisob-faktura mavjud.</p>
+  <a class="btn btn-primary btn-lg" href="{% url 'catalog:list' %}">Katalogga o‘tish</a>
+</div>
+<h5 class="mb-3">Toifalar</h5>
+<div class="row g-2 mb-4">
+  {% for c in categories %}<div class="col-6 col-md-3"><a class="btn btn-outline-secondary w-100" href="{% url 'catalog:list' %}?category={{ c.slug }}">{{ c.name }}</a></div>{% endfor %}
+</div>
+<h5 class="mb-3">Yangi mahsulotlar</h5>
+<div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-3">{% for p in featured %}{% include "partials/product_card.html" %}{% empty %}<p class="text-muted">Hozircha mahsulot yo‘q.</p>{% endfor %}</div>
+{% endblock %}

@@ -1,0 +1,12 @@
+{% load portal %}<!doctype html><html lang="uz"><head><meta charset="utf-8"><title>Hisob-faktura HF-{{ order.number }}</title>
+<style>body{font-family:Arial,Helvetica,sans-serif;max-width:800px;margin:20px auto;font-size:14px}table{width:100%;border-collapse:collapse}th,td{border:1px solid #444;padding:5px 8px}th{background:#eee}.r{text-align:right}.nb td{border:0;padding:2px 0}@media print{.np{display:none}}</style></head><body>
+<p class="np"><button onclick="window.print()">Chop etish / PDF sifatida saqlash</button></p>
+<h2>HISOB-FAKTURA № HF-{{ order.number }}</h2><p>Sana: {{ order.created_at|date:"d.m.Y" }}</p>
+<table class="nb"><tr><td width="50%"><b>Sotuvchi:</b><br>{{ seller.name }}<br>STIR: {{ seller.stir }}<br>{{ seller.address }}<br>{{ seller.bank }}<br>{{ seller.phone }}</td>
+<td><b>Xaridor:</b><br>{% if company %}{{ company.name }}<br>STIR: {{ company.stir }}<br>{{ company.bank_details|linebreaksbr }}{% else %}{{ order.user.full_name }}{% endif %}<br>{{ order.user.email }}{% if order.user.phone %}, {{ order.user.phone }}{% endif %}<br>Manzil: {{ order.address }}</td></tr></table><br>
+<table><tr><th>№</th><th>Nomi</th><th>Soni</th><th>Narxi</th><th>Summa</th></tr>
+{% for it in order.items.all %}<tr><td>{{ forloop.counter }}</td><td>{{ it.product.name }} ({{ it.product.sku }})</td><td class="r">{{ it.quantity }}</td><td class="r">{{ it.unit_price|som }}</td><td class="r">{{ it.line_total|som }}</td></tr>{% endfor %}
+<tr><td></td><td colspan="3">Yetkazib berish{% if order.delivery.with_assembly %} va yig‘ish{% endif %}</td><td class="r">{{ order.delivery_fee|som }}</td></tr>
+<tr><th colspan="4" class="r">JAMI TO‘LASHGA:</th><th class="r">{{ order.total_amount|som }}</th></tr></table>
+<p>To‘lov usuli: {{ order.get_payment_method_display }}. Holati: {{ order.get_status_display }}.</p>
+</body></html>

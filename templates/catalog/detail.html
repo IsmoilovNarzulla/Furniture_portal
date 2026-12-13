@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% load portal %}
+{% block title %}{{ product.name }}{% endblock %}
+{% block content %}
+<nav aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="{% url 'catalog:list' %}">Katalog</a></li><li class="breadcrumb-item"><a href="{% url 'catalog:list' %}?category={{ product.category.slug }}">{{ product.category.name }}</a></li><li class="breadcrumb-item active">{{ product.name }}</li></ol></nav>
+<div class="row g-4">
+  <div class="col-md-5">{% if product.image %}<img class="img-fluid rounded" src="{{ product.image.url }}" alt="{{ product.name }}">{% else %}<div class="product-ph rounded" style="height:320px;font-size:5rem">🪑</div>{% endif %}</div>
+  <div class="col-md-7">
+    <h2>{{ product.name }}</h2>
+    <p class="text-muted">Artikul: {{ product.sku }}</p>
+    <div class="fs-3 price mb-3">{{ product.price|som }}</div>
+    <table class="table table-sm w-auto">
+      <tr><th>O‘lchamlar (E×Ch×B)</th><td>{{ product.size_display }}</td></tr>
+      <tr><th>Vazni</th><td>{{ product.weight_kg }} kg</td></tr>
+      {% if product.material %}<tr><th>Material</th><td>{{ product.material }}</td></tr>{% endif %}
+      {% if product.color %}<tr><th>Rang</th><td>{{ product.color }}</td></tr>{% endif %}
+      <tr><th>Yig‘ish</th><td>{% if product.assembly_required %}Talab etiladi (xizmat buyurtma paytida tanlanadi){% else %}Talab etilmaydi{% endif %}</td></tr>
+      <tr><th>Omborda</th><td>{% if avail > 0 %}<span class="text-success">{{ avail }} dona mavjud</span>{% else %}<span class="text-danger">Tugagan</span>{% endif %}</td></tr>
+    </table>
+    <p>{{ product.description|linebreaksbr }}</p>
+    {% if avail > 0 %}
+    <form method="post" action="{% url 'cart:add' product.id %}" class="d-flex gap-2" style="max-width:260px">{% csrf_token %}
+      <input type="number" class="form-control" name="qty" value="1" min="1" max="{{ avail }}"><button class="btn btn-primary">Savatga</button></form>{% endif %}
+  </div>
+</div>
+{% if related %}<h5 class="mt-5 mb-3">O‘xshash mahsulotlar</h5><div class="row row-cols-2 row-cols-lg-4 g-3">{% for p in related %}{% include "partials/product_card.html" %}{% endfor %}</div>{% endif %}
+{% endblock %}

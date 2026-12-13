@@ -1,0 +1,9 @@
+body { background: #f6f7f9; }
+.navbar-brand { font-weight: 700; letter-spacing: .3px; }
+.product-card img, .product-ph { height: 180px; object-fit: cover; background: #e9ecef; }
+.product-ph { display: flex; align-items: center; justify-content: center; color: #adb5bd; font-size: 2.5rem; }
+.card { border: 0; box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+.price { font-weight: 700; color: #0d6efd; }
+.table-sm td, .table-sm th { vertical-align: middle; }
+footer { color: #6c757d; font-size: .9rem; }
+@media print { .no-print { display: none !important; } body { background: #fff; } }

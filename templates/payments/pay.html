@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% load portal %}
+{% block title %}To‘lov{% endblock %}
+{% block content %}
+<div class="row justify-content-center"><div class="col-md-6"><div class="card card-body">
+  <h4>To‘lov (sinov shlyuzi)</h4>
+  <p>Buyurtma №{{ payment.order.number }} — to‘lanadigan summa: <b class="price">{{ payment.amount|som }}</b></p>
+  <div class="alert alert-info small">Bu demo sahifa. Ishlab chiqarishda bu yerda Payme/Click kabi real to‘lov shlyuziga yo‘naltirish bo‘ladi, natija esa imzolangan webhook orqali keladi.</div>
+  <form method="post" action="{% url 'payments:demo_result' payment.pk %}" class="d-flex gap-2">{% csrf_token %}
+    <button class="btn btn-success flex-fill" name="result" value="success">To‘lashni tasdiqlash</button>
+    <button class="btn btn-outline-secondary flex-fill" name="result" value="failed">Bekor qilish</button></form>
+</div></div></div>
+{% endblock %}

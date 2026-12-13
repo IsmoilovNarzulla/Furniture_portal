@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% load portal %}
+{% block title %}Ombor{% endblock %}
+{% block content %}
+<h3 class="mb-3">Ombor paneli</h3>
+<h5>Yig‘ish uchun buyurtmalar</h5>
+<div class="row g-3 mb-4">
+  {% for o in orders %}<div class="col-md-6"><div class="card card-body">
+    <div class="d-flex justify-content-between"><b>№{{ o.number }}</b><span class="badge text-bg-{{ o.status|status_badge }}">{{ o.get_status_display }}</span></div>
+    <div class="small text-muted mb-2">{{ o.delivery.slot|default:"—" }} · Kuryer: {{ o.delivery.courier|default:"biriktirilmagan" }}</div>
+    <ul class="mb-2">{% for it in o.items.all %}<li>{{ it.product.name }} × {{ it.quantity }}</li>{% endfor %}</ul>
+    {% if o.status == "confirmed" %}<form method="post" action="{% url 'orders:warehouse_action' o.pk 'start-packing' %}">{% csrf_token %}<button class="btn btn-warning btn-sm">Yig‘ishni boshlash</button></form>
+    {% else %}<form method="post" action="{% url 'orders:warehouse_action' o.pk 'handover' %}">{% csrf_token %}<button class="btn btn-primary btn-sm">Kuryerga topshirish</button></form>{% endif %}
+  </div></div>{% empty %}<p class="text-muted">Yig‘ish uchun buyurtma yo‘q.</p>{% endfor %}
+</div>
+{% if low %}<div class="alert alert-warning">Qoldig‘i kam (≤3): {% for s in low %}{{ s.product.name }} ({{ s.available }}){% if not forloop.last %}, {% endif %}{% endfor %}</div>{% endif %}
+<h5>Ombor qoldig‘i</h5>
+<div class="card"><table class="table table-sm mb-0"><thead><tr><th>Mahsulot</th><th>Ombor</th><th>Jismonan</th><th>Zahirada</th><th>Sotuvga mavjud</th></tr></thead>
+  {% for s in stock %}<tr><td>{{ s.product.name }}</td><td>{{ s.warehouse }}</td><td>{{ s.quantity }}</td><td>{{ s.reserved }}</td><td>{{ s.available }}</td></tr>{% endfor %}</table></div>
+<p class="text-muted small mt-2">Kirim va qoldiqni tuzatish: <a href="{% url 'admin:inventory_stockitem_changelist' %}">Admin → Ombor qoldiqlari</a> (staff huquqi kerak).</p>
+{% endblock %}

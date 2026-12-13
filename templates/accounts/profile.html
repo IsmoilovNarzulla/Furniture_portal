@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Profil{% endblock %}
+{% block content %}
+<div class="row g-4">
+  <div class="col-md-6"><div class="card card-body"><h5>Shaxsiy ma’lumotlar</h5>
+    <p class="mb-1"><b>{{ user.full_name }}</b></p><p class="mb-1">{{ user.email }}</p><p class="mb-1">{{ user.phone|default:"—" }}</p><p class="text-muted">Rol: {{ user.get_role_display }}</p></div>
+    {% if cform %}<div class="card card-body mt-3"><h5>Yuridik shaxs rekvizitlari</h5><form method="post">{% csrf_token %}{% include "partials/form.html" with form=cform %}<button class="btn btn-primary">Saqlash</button></form></div>{% endif %}
+  </div>
+  <div class="col-md-6"><div class="card card-body"><div class="d-flex justify-content-between"><h5>Manzillar</h5><a class="btn btn-sm btn-primary" href="{% url 'accounts:address_add' %}">+ Yangi</a></div>
+    {% for a in addresses %}<div class="border-top py-2 d-flex justify-content-between"><div>{{ a }}<div class="small text-muted">{{ a.floor }}-qavat, lift: {% if a.has_lift %}bor{% else %}yo‘q{% endif %}</div></div>
+      <div class="d-flex gap-1"><a class="btn btn-sm btn-outline-secondary" href="{% url 'accounts:address_edit' a.pk %}">✎</a><form method="post" action="{% url 'accounts:address_delete' a.pk %}">{% csrf_token %}<button class="btn btn-sm btn-outline-danger">✕</button></form></div></div>
+    {% empty %}<p class="text-muted mt-2">Manzil kiritilmagan.</p>{% endfor %}</div></div>
+</div>
+{% endblock %}

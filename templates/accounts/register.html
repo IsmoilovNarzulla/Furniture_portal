@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Ro‘yxatdan o‘tish{% endblock %}
+{% block content %}
+<div class="row justify-content-center"><div class="col-md-6"><div class="card card-body">
+  <h4 class="mb-3">Ro‘yxatdan o‘tish</h4>
+  <form method="post">{% csrf_token %}{% include "partials/form.html" %}<button class="btn btn-primary w-100">Ro‘yxatdan o‘tish</button></form>
+  <div class="form-text mt-2">Yuridik shaxs bo‘lsangiz, «Yuridik shaxs» belgisini qo‘yib, tashkilot nomi va STIR ni kiriting.</div>
+</div></div></div>
+{% endblock %}

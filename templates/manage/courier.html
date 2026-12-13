@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Kuryer{% endblock %}
+{% block content %}
+<h3 class="mb-3">Mening topshiriqlarim</h3>
+{% for d in deliveries %}<div class="card card-body mb-3">
+  <div class="d-flex justify-content-between"><b>Buyurtma №{{ d.order.number }}</b><span class="badge text-bg-warning">{{ d.get_status_display }}</span></div>
+  <div class="fs-5">{{ d.slot|default:"—" }}</div>
+  <div>📍 {{ d.order.address }} — {{ d.order.address.floor }}-qavat, lift: {% if d.order.address.has_lift %}bor{% else %}yo‘q{% endif %}</div>
+  <div>👤 {{ d.order.user.full_name }} {{ d.order.user.phone }}</div>
+  {% if d.with_assembly %}<div class="text-danger">🔧 Yig‘ish xizmati kerak</div>{% endif %}
+  <div class="small text-muted">{% for it in d.order.items.all %}{{ it.product.name }} × {{ it.quantity }}{% if not forloop.last %}, {% endif %}{% endfor %}</div>
+  {% if d.order.payment_method == "cash" %}<div class="fw-bold">Naqd pul olinadi: {{ d.order.total_amount }} so‘m</div>{% endif %}
+  {% if d.order.status == "shipping" %}<form method="post" action="{% url 'orders:courier_deliver' d.pk %}" class="mt-2">{% csrf_token %}<button class="btn btn-success btn-lg w-100">✓ Yetkazildi</button></form>
+  {% else %}<div class="text-muted mt-2">Ombor topshirishini kutmoqda…</div>{% endif %}
+</div>{% empty %}<p class="text-muted">Faol topshiriq yo‘q.</p>{% endfor %}
+{% endblock %}

@@ -1,0 +1,11 @@
+{% load portal %}<!doctype html><html lang="uz"><head><meta charset="utf-8"><title>Dalolatnoma №{{ order.number }}</title>
+<style>body{font-family:Arial,Helvetica,sans-serif;max-width:800px;margin:20px auto;font-size:14px}table{width:100%;border-collapse:collapse}th,td{border:1px solid #444;padding:5px 8px}th{background:#eee}@media print{.np{display:none}}</style></head><body>
+<p class="np"><button onclick="window.print()">Chop etish</button></p>
+<h2>QABUL QILISH-TOPSHIRISH DALOLATNOMASI № {{ order.number }}</h2>
+<p>Sana: {{ order.delivery.delivered_at|date:"d.m.Y H:i"|default:"—" }}. Manzil: {{ order.address }}.</p>
+<p>{{ seller.name }} (sotuvchi) quyidagi mahsulotlarni topshirdi, {% if company %}{{ company.name }}{% else %}{{ order.user.full_name }}{% endif %} (xaridor) qabul qildi:</p>
+<table><tr><th>№</th><th>Nomi</th><th>Soni</th></tr>{% for it in order.items.all %}<tr><td>{{ forloop.counter }}</td><td>{{ it.product.name }}</td><td>{{ it.quantity }}</td></tr>{% endfor %}</table>
+<p>Mahsulotlar tashqi ko‘rikdan o‘tkazildi, shikast va kamchiliklar: ____________________________.</p>
+<p>Yig‘ish xizmati: {% if order.delivery.with_assembly %}bajarildi{% else %}talab etilmagan{% endif %}.</p>
+<br><table style="border:0"><tr><td style="border:0">Topshirdi: ______________</td><td style="border:0">Qabul qildi: ______________</td></tr></table>
+</body></html>

@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% load portal %}
+{% block title %}Hisobotlar{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between mb-3"><h3>Sotuv hisoboti ({{ since|date:"d.m.Y" }} dan)</h3><a href="{% url 'orders:manage_list' %}">← Buyurtmalar</a></div>
+<div class="row g-3 mb-3">
+  <div class="col-md-4"><div class="card card-body"><div class="text-muted">Buyurtmalar (bekor va yangilardan tashqari)</div><div class="fs-3">{{ totals.n }}</div></div></div>
+  <div class="col-md-4"><div class="card card-body"><div class="text-muted">Jami summa</div><div class="fs-3 price">{{ totals.total|default:0|som }}</div></div></div>
+  <div class="col-md-4"><div class="card card-body"><div class="text-muted">shundan yetkazib berish</div><div class="fs-3">{{ totals.fees|default:0|som }}</div></div></div>
+</div>
+<div class="row g-3">
+  <div class="col-md-6"><div class="card"><div class="card-header">Kunlar bo‘yicha</div><table class="table table-sm mb-0"><tr><th>Sana</th><th>Soni</th><th class="text-end">Summa</th></tr>
+    {% for r in by_day %}<tr><td>{{ r.d|date:"d.m.Y" }}</td><td>{{ r.n }}</td><td class="text-end">{{ r.total|som }}</td></tr>{% empty %}<tr><td colspan="3" class="text-muted text-center">Ma’lumot yo‘q</td></tr>{% endfor %}</table></div></div>
+  <div class="col-md-6"><div class="card"><div class="card-header">Holatlar bo‘yicha</div><table class="table table-sm mb-0">
+    {% for r in by_status %}<tr><td>{{ r.name }}</td><td>{{ r.n }}</td><td class="text-end">{{ r.total|som }}</td></tr>{% endfor %}</table></div>
+    <div class="card mt-3"><div class="card-header">Eng ko‘p sotilganlar</div><table class="table table-sm mb-0">{% for r in top %}<tr><td>{{ r.items__product__name }}</td><td class="text-end">{{ r.qty }} dona</td></tr>{% endfor %}</table></div></div>
+</div>
+{% endblock %}

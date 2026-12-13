@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Buyurtma №{{ order.number }}{% endblock %}
+{% block content %}
+<h3 class="mb-3">Buyurtma №{{ order.number }}</h3>
+{% if order.is_card_unpaid %}<div class="alert alert-warning d-flex justify-content-between align-items-center">Onlayn to‘lov kutilmoqda.
+  <form method="post" action="{% url 'payments:retry' order.pk %}">{% csrf_token %}<button class="btn btn-warning btn-sm">To‘lash</button></form></div>{% endif %}
+{% include "partials/order_body.html" %}
+<div class="mt-3 d-flex gap-2 no-print">
+  {% if can_cancel %}<form method="post" action="{% url 'orders:cancel' order.pk %}" onsubmit="return confirm('Buyurtma bekor qilinsinmi?')">{% csrf_token %}<button class="btn btn-outline-danger">Buyurtmani bekor qilish</button></form>{% endif %}
+  {% if can_return %}<form method="post" action="{% url 'orders:return' order.pk %}" onsubmit="return confirm('Qaytarish so‘ralsinmi?')">{% csrf_token %}<button class="btn btn-outline-dark">Qaytarish</button></form>{% endif %}
+</div>
+{% endblock %}

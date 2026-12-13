@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block title %}Manzil{% endblock %}
+{% block content %}
+<div class="row justify-content-center"><div class="col-md-6"><div class="card card-body"><h4>Manzil</h4>
+  <form method="post">{% csrf_token %}{% include "partials/form.html" %}
+    <div class="form-text mb-3">Kenglik/uzunlik ixtiyoriy: kiritilsa, ombordan masofa aniqroq hisoblanadi (aks holda standart masofa olinadi).</div>
+    <button class="btn btn-primary">Saqlash</button></form></div></div></div>
+{% endblock %}

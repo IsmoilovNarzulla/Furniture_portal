@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% load portal %}
+{% block title %}Katalog{% endblock %}
+{% block content %}
+<div class="row">
+  <aside class="col-lg-3 mb-3">
+    <form method="get" class="card card-body">
+      <h6>Filtrlar</h6>
+      <input class="form-control mb-2" name="q" placeholder="Nomi yoki artikul" value="{{ params.q }}">
+      <select class="form-select mb-2" name="category"><option value="">Barcha toifalar</option>
+        {% for c in categories %}<option value="{{ c.slug }}" {% if params.category == c.slug %}selected{% endif %}>{{ c.name }}</option>
+          {% for ch in c.children.all %}<option value="{{ ch.slug }}" {% if params.category == ch.slug %}selected{% endif %}>— {{ ch.name }}</option>{% endfor %}{% endfor %}
+      </select>
+      <div class="input-group mb-2"><input class="form-control" name="min_price" placeholder="dan" value="{{ params.min_price }}"><input class="form-control" name="max_price" placeholder="gacha" value="{{ params.max_price }}"></div>
+      <select class="form-select mb-2" name="material"><option value="">Material</option>{% for m in materials %}<option {% if params.material == m %}selected{% endif %}>{{ m }}</option>{% endfor %}</select>
+      <select class="form-select mb-2" name="color"><option value="">Rang</option>{% for c in colors %}<option {% if params.color == c %}selected{% endif %}>{{ c }}</option>{% endfor %}</select>
+      <div class="form-check mb-2"><input class="form-check-input" type="checkbox" name="in_stock" value="1" id="ins" {% if params.in_stock %}checked{% endif %}><label class="form-check-label" for="ins">Faqat mavjudlari</label></div>
+      <select class="form-select mb-3" name="sort">
+        <option value="name" {% if params.sort == 'name' %}selected{% endif %}>Nomi bo‘yicha</option>
+        <option value="price" {% if params.sort == 'price' %}selected{% endif %}>Arzonroq</option>
+        <option value="-price" {% if params.sort == '-price' %}selected{% endif %}>Qimmatroq</option>
+        <option value="new" {% if params.sort == 'new' %}selected{% endif %}>Yangilari</option>
+      </select>
+      <button class="btn btn-primary">Qo‘llash</button> <a class="btn btn-link" href="{% url 'catalog:list' %}">Tozalash</a>
+    </form>
+  </aside>
+  <section class="col-lg-9">
+    <div class="row row-cols-1 row-cols-sm-2 row-cols-xl-3 g-3">{% for p in page %}{% include "partials/product_card.html" %}{% empty %}<p class="text-muted">Hech narsa topilmadi.</p>{% endfor %}</div>
+    {% if page.paginator.num_pages > 1 %}
+    <nav class="mt-4"><ul class="pagination">
+      {% if page.has_previous %}<li class="page-item"><a class="page-link" href="?{% qs_replace page=page.previous_page_number %}">«</a></li>{% endif %}
+      <li class="page-item disabled"><span class="page-link">{{ page.number }} / {{ page.paginator.num_pages }}</span></li>
+      {% if page.has_next %}<li class="page-item"><a class="page-link" href="?{% qs_replace page=page.next_page_number %}">»</a></li>{% endif %}
+    </ul></nav>{% endif %}
+  </section>
+</div>
+{% endblock %}

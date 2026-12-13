@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Buyurtma №{{ order.number }}{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between mb-3"><h3>Buyurtma №{{ order.number }}</h3><a href="{% url 'orders:manage_list' %}">← Ro‘yxatga</a></div>
+<div class="card card-body mb-3 no-print"><div class="d-flex flex-wrap gap-2 align-items-center">
+  {% if order.status == "new" or order.status == "paid" %}
+    <form method="post" action="{% url 'orders:manage_action' order.pk 'confirm' %}">{% csrf_token %}<button class="btn btn-success">Tasdiqlash</button></form>
+    {% if order.status == "new" and order.payment_method == "transfer" %}<form method="post" action="{% url 'orders:manage_action' order.pk 'mark-paid' %}">{% csrf_token %}<button class="btn btn-info">To‘lov tushdi</button></form>{% endif %}
+  {% endif %}
+  {% if order.status == "new" or order.status == "paid" or order.status == "confirmed" %}
+    <form method="post" action="{% url 'orders:manage_action' order.pk 'cancel' %}" onsubmit="return confirm('Bekor qilinsinmi?')">{% csrf_token %}<button class="btn btn-outline-danger">Bekor qilish</button></form>
+  {% endif %}
+  <form method="post" action="{% url 'orders:manage_action' order.pk 'assign' %}" class="d-flex gap-2 ms-auto">{% csrf_token %}{{ courier_form.courier }}<button class="btn btn-sm btn-primary">Kuryerni biriktirish</button></form>
+</div></div>
+{% include "partials/order_body.html" %}
+{% endblock %}
